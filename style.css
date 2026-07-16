@@ -1,0 +1,882 @@
+/* ================= BASE & RESET STYLES ================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #f4f6f9;
+  color: #333;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* View transition wrappers */
+.view-container {
+  display: none;
+  min-height: 100vh;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.view-container.active {
+  display: block;
+  opacity: 1;
+}
+
+/* ================= VIEW 1: PREMIUM INPUT FORM ================= */
+#form-view {
+  background: radial-gradient(circle at 10% 20%, rgba(90, 142, 233, 0.15) 0%, rgba(104, 128, 223, 0.05) 90%), #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+.form-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08), 0 5px 15px rgba(0, 0, 0, 0.04);
+  width: 100%;
+  max-width: 800px;
+  padding: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.form-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.logo-container h2 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  color: #1a4e80;
+  font-size: 28px;
+}
+
+.form-header p {
+  color: #666;
+  font-size: 15px;
+}
+
+.form-section-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1a4e80;
+  margin: 30px 0 15px 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #e2e8f0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group.full-width {
+  grid-column: span 2;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #4a5568;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"] {
+  padding: 12px 16px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #1e293b;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+  border-color: #2b7cc7;
+  box-shadow: 0 0 0 3px rgba(43, 124, 199, 0.15);
+}
+
+/* Photo Uploader Styling */
+.photo-upload-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.custom-photo-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #eceff1;
+  color: #455a64;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px dashed #b0bec5;
+  transition: all 0.2s ease;
+}
+
+.custom-photo-btn:hover {
+  background-color: #cfd8dc;
+  color: #263238;
+}
+
+.or-divider {
+  font-size: 11px;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.form-group input#input-photo-url {
+  flex-grow: 1;
+  min-width: 200px;
+}
+
+#photo-preview-box {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+  gap: 15px;
+  position: relative;
+  background: #f8fafc;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  width: fit-content;
+}
+
+#photo-preview-box img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+}
+
+#remove-photo-btn {
+  background: #ef4444;
+  color: white;
+  border: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  line-height: 1;
+  transition: background 0.2s;
+}
+
+#remove-photo-btn:hover {
+  background: #dc2626;
+}
+
+.photo-preview-hidden {
+  display: none !important;
+}
+
+/* Submit Button */
+.submit-btn {
+  margin-top: 40px;
+  width: 100%;
+  background: linear-gradient(135deg, #1a4e80 0%, #2b7cc7 100%);
+  color: white;
+  border: none;
+  padding: 15px;
+  border-radius: 10px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 4px 15px rgba(27, 78, 128, 0.2);
+  transition: all 0.3s ease;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(27, 78, 128, 0.3);
+  background: linear-gradient(135deg, #153f68 0%, #2067aa 100%);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+
+/* ================= VIEW 2: VTOP PORTAL REPLICA ================= */
+#portal-view {
+  background-color: #fafbfc;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- HEADER --- */
+.vtop-header {
+  background: linear-gradient(90deg, #0f467a 0%, #257bc8 100%);
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hamburger-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.vtop-logo-text {
+  font-family: 'Outfit', sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.vtop-campus-text {
+  font-size: 13px;
+  font-weight: 400;
+  opacity: 0.95;
+  margin-top: 4px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.header-icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.header-icon-btn:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Quick Links Dropdown */
+.quick-links-dropdown {
+  position: relative;
+}
+
+.quick-links-btn {
+  background: #0f3d6b;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 5px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.quick-links-btn:hover {
+  background: #0b2f54;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  background-color: white;
+  min-width: 180px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 5px;
+}
+
+.dropdown-content a {
+  color: #333;
+  padding: 10px 16px;
+  text-decoration: none;
+  display: block;
+  font-size: 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.dropdown-content a:hover {
+  background-color: #f5f5f5;
+}
+
+.quick-links-dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* Session Clock */
+.session-timer {
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.9;
+  background-color: rgba(0, 0, 0, 0.2);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-family: monospace;
+}
+
+/* Header Avatar and edit triggers */
+.header-student-profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.header-student-profile:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.header-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid white;
+}
+
+.header-student-info {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.header-student-info span {
+  font-weight: 700;
+}
+
+
+/* --- BODY WRAPPER & SIDEBAR --- */
+.portal-body-wrapper {
+  display: flex;
+  flex: 1;
+}
+
+.vtop-sidebar {
+  width: 50px;
+  background-color: #ffffff;
+  border-right: 1px solid #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 10px;
+  transition: width 0.3s ease;
+  flex-shrink: 0;
+}
+
+.sidebar-menu {
+  list-style: none;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.sidebar-item {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.sidebar-item a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  color: #607d8b;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.sidebar-item:hover a {
+  background-color: #eceff1;
+  color: #1a4e80;
+}
+
+.sidebar-item.active a {
+  background-color: #e3f2fd;
+  color: #1e88e5;
+  border-left: 3px solid #1e88e5;
+  border-radius: 0 8px 8px 0;
+  width: 100%;
+}
+
+.return-btn-item a {
+  color: #d32f2f;
+}
+
+.return-btn-item:hover a {
+  background-color: #ffebee;
+  color: #c62828;
+}
+
+
+/* --- MAIN CONTENT AREA --- */
+.portal-main-content {
+  flex-grow: 1;
+  padding: 24px;
+  overflow-y: auto;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* --- STUDENT CARD PANEL --- */
+.student-card-container {
+  background: white;
+  border-radius: 10px;
+  border: 1px solid #e0e4ec;
+  padding: 24px;
+  display: flex;
+  gap: 30px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.student-photo-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 150px;
+  flex-shrink: 0;
+}
+
+.student-photo-frame {
+  width: 125px;
+  height: 145px;
+  border-radius: 12px;
+  border: 1.5px solid #1e70bf;
+  padding: 4px;
+  background-color: white;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.student-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.student-name-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #333;
+  text-align: center;
+  text-transform: uppercase;
+  margin-top: 4px;
+  letter-spacing: 0.3px;
+  word-break: break-word;
+}
+
+.student-details-panel {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.details-row {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.mt-15 {
+  margin-top: 15px;
+}
+
+.detail-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 250px;
+}
+
+.detail-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #a81c3e; /* Specific Red Crimson VTOP Accent */
+  letter-spacing: 0.5px;
+}
+
+.detail-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333333;
+}
+
+.text-wrap {
+  word-break: break-all;
+}
+
+
+/* --- ACCORDIONS --- */
+.accordions-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.accordion-item {
+  background: white;
+  border: 1px solid #e0e4ec;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.accordion-header {
+  width: 100%;
+  background: linear-gradient(90deg, #104477 0%, #206ebd 100%);
+  border: none;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  outline: none;
+  height: 48px;
+  padding: 0 16px 0 0;
+  transition: filter 0.2s;
+}
+
+.accordion-header:hover {
+  filter: brightness(1.05);
+}
+
+.header-title-wrapper {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.accordion-icon-box {
+  width: 48px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.yellow-bg {
+  background-color: #ffca28; /* VTOP Yellow Badge Accent */
+}
+
+.accordion-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  margin-left: 14px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.accordion-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* State when expanded */
+.accordion-item.active .accordion-arrow {
+  transform: rotate(180deg);
+}
+
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background-color: #fafbfc;
+}
+
+.accordion-item.active .accordion-content {
+  max-height: 800px; /* Allow large enough for tables */
+}
+
+.accordion-inner {
+  padding: 16px 20px;
+  font-size: 13px;
+  color: #555;
+  border-top: 1px solid #e0e4ec;
+  background-color: white;
+}
+
+.accordion-inner.no-padding {
+  padding: 0;
+}
+
+
+/* --- HOSTEL DETAILS TABLE --- */
+.table-scroll-container {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.hostel-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 600px; /* Forces layout stability for scrolling on small screens */
+}
+
+.hostel-table tr {
+  border-bottom: 1.5px solid #dcdfe6;
+}
+
+.hostel-table tr:last-child {
+  border-bottom: none;
+}
+
+.table-key {
+  background-color: #f2f3f5; /* Light grey key */
+  color: #303133;
+  font-weight: 600;
+  width: 32%;
+  padding: 10px 18px;
+  border-right: 1.5px solid #dcdfe6;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.table-val {
+  background-color: #fff9e6; /* Soft cream/yellow value background */
+  color: #2c3e50;
+  font-weight: 500;
+  padding: 10px 18px;
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0.2px;
+}
+
+
+/* ================= RESPONSIVE LAYOUT BREAKPOINTS ================= */
+
+@media (max-width: 900px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .form-group.full-width {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Utility displays */
+  .desktop-only {
+    display: none !important;
+  }
+  .mobile-only {
+    display: block !important;
+  }
+
+  /* Header adjustments */
+  .vtop-header {
+    padding: 0 10px;
+    height: 48px;
+  }
+  .vtop-logo-text {
+    font-size: 20px;
+  }
+  .vtop-campus-text {
+    font-size: 11px;
+    margin-top: 2px;
+  }
+  .session-timer {
+    font-size: 10px;
+    padding: 3px 6px;
+  }
+
+  /* Body structure on mobile */
+  .portal-body-wrapper {
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Sidebar transforms to full-width or overlaps when toggled */
+  .vtop-sidebar {
+    position: absolute;
+    left: -60px;
+    top: 0;
+    bottom: 0;
+    height: calc(100vh - 48px);
+    z-index: 99;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    transition: left 0.3s ease;
+    background-color: #ffffff;
+  }
+
+  .vtop-sidebar.open {
+    left: 0;
+  }
+
+  .portal-main-content {
+    padding: 12px;
+    width: 100%;
+  }
+
+  /* Student Card Layout stacked side-by-side or vertical */
+  .student-card-container {
+    padding: 16px;
+    gap: 15px;
+    flex-direction: row; /* Keep flex-row, but scale elements */
+    align-items: flex-start;
+  }
+
+  .student-photo-panel {
+    width: 100px;
+  }
+
+  .student-photo-frame {
+    width: 90px;
+    height: 110px;
+    border-radius: 8px;
+    padding: 2.5px;
+  }
+
+  .student-name-title {
+    font-size: 11px;
+    margin-top: 2px;
+  }
+
+  .student-details-panel {
+    flex-grow: 1;
+    gap: 10px;
+  }
+
+  .details-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .detail-group {
+    min-width: 100%;
+  }
+
+  .detail-label {
+    font-size: 9.5px;
+  }
+
+  .detail-value {
+    font-size: 12.5px;
+  }
+
+  .mt-15 {
+    margin-top: 0;
+  }
+
+  /* Accordions adjustments */
+  .accordion-header {
+    height: 44px;
+  }
+  .accordion-icon-box {
+    width: 44px;
+  }
+  .accordion-title {
+    font-size: 11px;
+    margin-left: 8px;
+    letter-spacing: 0.5px;
+  }
+  .accordion-inner {
+    padding: 12px 14px;
+  }
+
+  /* Table styling scroll indicator */
+  .hostel-table {
+    min-width: 500px; /* Smaller min-width but still enforces scroll */
+  }
+  .table-key, .table-val {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Smaller styling adjustments for compact phones */
+  .student-card-container {
+    gap: 10px;
+  }
+  .student-photo-panel {
+    width: 80px;
+  }
+  .student-photo-frame {
+    width: 75px;
+    height: 90px;
+  }
+  .student-name-title {
+    font-size: 9.5px;
+  }
+  .detail-value {
+    font-size: 11.5px;
+  }
+}

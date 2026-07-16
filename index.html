@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VTOP - Student Profile</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Import Outfit and Inter fonts for a premium look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ================= VIEW 1: DATA ENTRY FORM ================= -->
+  <div id="form-view" class="view-container active">
+    <div class="form-card">
+      <div class="form-header">
+        <div class="logo-container">
+          <svg class="vtop-icon-yellow" viewBox="0 0 24 24" width="32" height="32">
+            <path fill="#fccb00" d="M12 2L1 21h22L12 2zm0 4l7.5 13h-15L12 6zm-1 5h2v4h-2v-4zm0 5h2v2h-2v-2z"/>
+          </svg>
+          <h2>VTOP Profile Setup</h2>
+        </div>
+        <p>Enter details below to generate the exact VTOP Portal Profile Page replica.</p>
+      </div>
+
+      <form id="profile-setup-form">
+        <!-- Section: Personal Info -->
+        <div class="form-section-title">Student Details</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="input-student-name">Full Name</label>
+            <input type="text" id="input-student-name" required placeholder="e.g., ATHRV DIXIT">
+          </div>
+          <div class="form-group">
+            <label for="input-register-number">Register Number</label>
+            <input type="text" id="input-register-number" required placeholder="e.g., 24BAI10037">
+          </div>
+          <div class="form-group">
+            <label for="input-vit-email">VIT Email</label>
+            <input type="email" id="input-vit-email" required placeholder="e.g., athrv.24bai10037@vitbhopal.ac.in">
+          </div>
+          <div class="form-group">
+            <label for="input-branch">Program & Branch</label>
+            <input type="text" id="input-branch" required placeholder="e.g., BTECH - Computer Science and Engineering (Artificial Intelligence and Machine Learning)">
+          </div>
+          <div class="form-group full-width">
+            <label for="input-school">School Name</label>
+            <input type="text" id="input-school" required placeholder="e.g., School of Computing Science Engineering and Artificial Intelligence (SCAI)">
+          </div>
+          <div class="form-group full-width">
+            <label>Student Photo</label>
+            <div class="photo-upload-container">
+              <label for="input-photo" class="custom-photo-btn">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                  <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
+                </svg>
+                Upload Photo File
+              </label>
+              <input type="file" id="input-photo" accept="image/*" style="display:none;">
+              <span class="or-divider">OR</span>
+              <input type="text" id="input-photo-url" placeholder="Paste Image URL instead...">
+            </div>
+            <div id="photo-preview-box" class="photo-preview-hidden">
+              <img id="photo-preview-img" src="" alt="Preview">
+              <button type="button" id="remove-photo-btn">&times;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Hostel Info -->
+        <div class="form-section-title">Hostel Information</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="input-hostel-app-no">Application Number</label>
+            <input type="text" id="input-hostel-app-no" required placeholder="e.g., 2024001247">
+          </div>
+          <div class="form-group">
+            <label for="input-hostel-reg-no">Register Number (Hostel)</label>
+            <input type="text" id="input-hostel-reg-no" required placeholder="e.g., 24BAI10037">
+          </div>
+          <div class="form-group">
+            <label for="input-hostel-block">Block Name</label>
+            <input type="text" id="input-hostel-block" required placeholder="e.g., MENS HOSTEL BLOCK-6 (BOYS HOSTEL)">
+          </div>
+          <div class="form-group">
+            <label for="input-hostel-room">Room No.</label>
+            <input type="text" id="input-hostel-room" required placeholder="e.g., A512">
+          </div>
+          <div class="form-group">
+            <label for="input-hostel-bed">Bed Type</label>
+            <input type="text" id="input-hostel-bed" required placeholder="e.g., 3- BED -NACPF">
+          </div>
+          <div class="form-group">
+            <label for="input-hostel-mess">Mess Information</label>
+            <input type="text" id="input-hostel-mess" required placeholder="e.g., NON VEG - M/S SAFAL CATERERS">
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">
+          Generate Portal Page
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <path d="M5 13h11.86l-5.43 5.43 1.42 1.42L21 12l-8.15-8.15-1.42 1.42L16.86 11H5v2z"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ================= VIEW 2: VTOP PORTAL REPLICA ================= -->
+  <div id="portal-view" class="view-container">
+    
+    <!-- TOP HEADER -->
+    <header class="vtop-header">
+      <div class="header-left">
+        <!-- Desktop Hamburger Toggle -->
+        <button class="hamburger-btn" id="desktop-sidebar-toggle" aria-label="Toggle Sidebar">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="white">
+            <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+          </svg>
+        </button>
+        <span class="vtop-logo-text">VIT</span>
+        <span class="vtop-campus-text">(Bhopal Campus)</span>
+      </div>
+
+      <div class="header-right">
+        <!-- Home Icon -->
+        <button class="header-icon-btn" title="Home">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+        </button>
+
+        <!-- Printer Icon -->
+        <button class="header-icon-btn" id="print-page-btn" title="Print Page">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+        </button>
+
+        <!-- Star Icon (Desktop Only) -->
+        <button class="header-icon-btn desktop-only" title="Favorites">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+        </button>
+
+        <!-- Quick Links (Desktop Only) -->
+        <div class="quick-links-dropdown desktop-only">
+          <button class="quick-links-btn">
+            Quick Links
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="white">
+              <path d="M7 10l5 5 5-5H7z"/>
+            </svg>
+          </button>
+          <div class="dropdown-content">
+            <a href="#">Academic Calendar</a>
+            <a href="#">Examinations</a>
+            <a href="#">Co-Curricular Activities</a>
+          </div>
+        </div>
+
+        <!-- Session Time -->
+        <div class="session-timer">
+          Session Time : <span id="session-clock">10m 00s</span>
+        </div>
+
+        <!-- Student Avatar & Name -->
+        <div class="header-student-profile" id="header-edit-trigger" title="Click to Edit Details">
+          <img id="header-avatar-img" class="header-avatar" src="placeholder-user.jpg" alt="Student Profile">
+          <span class="header-student-info desktop-only"><span id="header-student-reg">24BAI10037</span> (STUDENT)</span>
+        </div>
+
+        <!-- Mobile Menu Toggle (3 horizontal lines) -->
+        <button class="hamburger-btn mobile-only" id="mobile-sidebar-toggle" aria-label="Toggle Menu">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="white">
+            <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- WRAPPER FOR SIDEBAR + MAIN CONTENT -->
+    <div class="portal-body-wrapper">
+      
+      <!-- LEFT SIDEBAR -->
+      <aside class="vtop-sidebar" id="vtop-sidebar-menu">
+        <ul class="sidebar-menu">
+          <!-- Icon 1: Portfolio/Briefcase -->
+          <li class="sidebar-item" title="Portfolio">
+            <a href="#">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-8-2h4v2h-4V4zm8 15H4V8h16v11z"/>
+              </svg>
+            </a>
+          </li>
+          <!-- Icon 2: Info Circle -->
+          <li class="sidebar-item" title="Information">
+            <a href="#">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+              </svg>
+            </a>
+          </li>
+          <!-- Icon 3: Paw / Group -->
+          <li class="sidebar-item" title="Clubs">
+            <a href="#">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+              </svg>
+            </a>
+          </li>
+          <!-- Icon 4: Graduation Cap -->
+          <li class="sidebar-item active" title="Academics">
+            <a href="#">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91v6.13h2V9L12 3z"/>
+              </svg>
+            </a>
+          </li>
+          <!-- Icon 5: Book -->
+          <li class="sidebar-item" title="Library">
+            <a href="#">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M12 3a9 9 0 0 0-9 9v7c0 .55.45 1 1 1h6v-8H5v-1a7 7 0 0 1 14 0v1h-5v8h6c.55 0 1-.45 1-1v-7a9 9 0 0 0-9-9z"/>
+              </svg>
+            </a>
+          </li>
+          <!-- Icon 6: Key / Admin -->
+          <li class="sidebar-item" title="Administration">
+            <a href="#">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M12.65 11.65c-.09-.09-.2-.15-.32-.2-.59-.25-1.2-.37-1.83-.37-2.48 0-4.5 2.02-4.5 4.5s2.02 4.5 4.5 4.5 4.5-2.02 4.5-4.5c0-.63-.12-1.24-.37-1.83-.05-.12-.11-.23-.2-.32l-3.23-3.23 2.12-2.12-1.41-1.41-2.83 2.83 1.41 1.41 2.12-2.12 1.41 1.41z"/>
+              </svg>
+            </a>
+          </li>
+          <!-- Icon 7: Settings -->
+          <li class="sidebar-item" title="Settings">
+            <a href="#">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+              </svg>
+            </a>
+          </li>
+          <!-- Icon 8: Money/Card -->
+          <li class="sidebar-item" title="Finance">
+            <a href="#">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+              </svg>
+            </a>
+          </li>
+          <!-- Icon 9: Home -->
+          <li class="sidebar-item" title="Hostels">
+            <a href="#">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+              </svg>
+            </a>
+          </li>
+          <!-- Icon 10: Trophy -->
+          <li class="sidebar-item" title="Achievements">
+            <a href="#">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v3c0 2.24 1.55 4.15 3.61 4.68C7.62 16.36 10 18 12 18s4.38-1.64 5.39-3.32C19.45 14.15 21 12.24 21 10V7c0-1.1-.9-2-2-2zm-2 5c0 1.66-1.34 3-3 3h-4c-1.66 0-3-1.34-3-3V7h10v3zm2-3v3c0 1.1-.9 2-2 2v-5h2zM5 10V7h2v5c-1.1 0-2-.9-2-2zM4 20h16v2H4v-2z"/>
+              </svg>
+            </a>
+          </li>
+          <!-- Icon 11: Lock (Logout/Return to Form) -->
+          <li class="sidebar-item return-btn-item" id="sidebar-lock-btn" title="Sign Out / Edit Details">
+            <a href="#">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- MAIN PAGE CONTENT -->
+      <main class="portal-main-content">
+        
+        <!-- CARD CONTAINER -->
+        <div class="student-card-container">
+          
+          <!-- Student Image Panel -->
+          <div class="student-photo-panel">
+            <div class="student-photo-frame">
+              <img id="student-main-photo" src="placeholder-user.jpg" alt="Student Photo">
+            </div>
+            <h1 class="student-name-title" id="student-display-name">ATHRV DIXIT</h1>
+          </div>
+
+          <!-- Student Information Details Panel -->
+          <div class="student-details-panel">
+            <div class="details-row">
+              <div class="detail-group">
+                <span class="detail-label">REGISTER NUMBER:</span>
+                <span class="detail-value" id="student-display-reg">24BAI10037</span>
+              </div>
+              <div class="detail-group">
+                <span class="detail-label">VIT EMAIL:</span>
+                <span class="detail-value text-wrap" id="student-display-email">athrv.24bai10037@vitbhopal.ac.in</span>
+              </div>
+            </div>
+
+            <div class="details-row mt-15">
+              <div class="detail-group">
+                <span class="detail-label">PROGRAM & BRANCH:</span>
+                <span class="detail-value" id="student-display-branch">BTECH - Computer Science and Engineering (Artificial Intelligence and Machine Learning)</span>
+              </div>
+            </div>
+
+            <div class="details-row mt-15">
+              <div class="detail-group">
+                <span class="detail-label">SCHOOL NAME:</span>
+                <span class="detail-value" id="student-display-school">School of Computing Science Engineering and Artificial Intelligence (SCAI)</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ACCORDIONS SECTION -->
+        <div class="accordions-container">
+          
+          <!-- Accordion 1: Personal Information -->
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <div class="header-title-wrapper">
+                <div class="accordion-icon-box yellow-bg">
+                  <!-- Contact card icon -->
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="black">
+                    <path d="M21 3H3C1.9 3 1 .9 1 2v16c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 16H4c-.55 0-1-.45-1-1V5c0-.55.45-1 1-1h16c.55 0 1 .45 1 1v13c0 .55-.45 1-1 1zM12 6c-1.38 0-2.5 1.12-2.5 2.5S10.62 11 12 11s2.5-1.12 2.5-2.5S13.38 6 12 6zm-6 9v1c0 .55.45 1 1 1h10c.55 0 1-.45 1-1v-1c0-1.66-3.33-2.5-5-2.5s-5 .84-5 2.5z"/>
+                  </svg>
+                </div>
+                <span class="accordion-title">PERSONAL INFORMATION</span>
+              </div>
+              <div class="accordion-arrow">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                  <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/>
+                </svg>
+              </div>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <p>Personal details (e.g. Date of Birth, Gender, Blood Group, Mobile Number) are loaded from server records.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accordion 2: Educational Information -->
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <div class="header-title-wrapper">
+                <div class="accordion-icon-box yellow-bg">
+                  <!-- Graduation hat icon -->
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="black">
+                    <path d="M12 3L1 9l11 6 9-4.91v6.13h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/>
+                  </svg>
+                </div>
+                <span class="accordion-title">EDUCATIONAL INFORMATION</span>
+              </div>
+              <div class="accordion-arrow">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                  <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/>
+                </svg>
+              </div>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <p>Educational details (e.g. 10th & 12th Board marks, CGPA, Credits Earned) are synced with the Controller of Examinations.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accordion 3: Family Information -->
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <div class="header-title-wrapper">
+                <div class="accordion-icon-box yellow-bg">
+                  <!-- Family icon (3 people) -->
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="black">
+                    <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                  </svg>
+                </div>
+                <span class="accordion-title">FAMILY INFORMATION</span>
+              </div>
+              <div class="accordion-arrow">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                  <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/>
+                </svg>
+              </div>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <p>Parent details (e.g. Guardian Name, Primary Contact Number, Alternate Number) are configured here.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accordion 4: Proctor Information -->
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <div class="header-title-wrapper">
+                <div class="accordion-icon-box yellow-bg">
+                  <!-- User inside circle icon -->
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="black">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+                  </svg>
+                </div>
+                <span class="accordion-title">PROCTOR INFORMATION</span>
+              </div>
+              <div class="accordion-arrow">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                  <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/>
+                </svg>
+              </div>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <p>Proctor assignment (e.g. Proctor Name, Cabin Room, Official Email, Communication History) is shown in this panel.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accordion 5: Hostel Information (Active/Open by Default) -->
+          <div class="accordion-item active">
+            <button class="accordion-header">
+              <div class="header-title-wrapper">
+                <div class="accordion-icon-box yellow-bg">
+                  <!-- Home icon -->
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="black">
+                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                  </svg>
+                </div>
+                <span class="accordion-title">HOSTEL INFORMATION</span>
+              </div>
+              <div class="accordion-arrow">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                  <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/>
+                </svg>
+              </div>
+            </button>
+            <div class="accordion-content open-default">
+              <div class="accordion-inner no-padding">
+                
+                <!-- Table Wrapper (Handles horizontal scroll overflow on mobile) -->
+                <div class="table-scroll-container">
+                  <table class="hostel-table">
+                    <tbody>
+                      <tr>
+                        <td class="table-key">Application Number</td>
+                        <td class="table-val" id="hostel-display-app">2024001247</td>
+                      </tr>
+                      <tr>
+                        <td class="table-key">Register Number</td>
+                        <td class="table-val" id="hostel-display-reg">24BAI10037</td>
+                      </tr>
+                      <tr>
+                        <td class="table-key">Block Name</td>
+                        <td class="table-val" id="hostel-display-block">MENS HOSTEL BLOCK-6 (BOYS HOSTEL)</td>
+                      </tr>
+                      <tr>
+                        <td class="table-key">Room No.</td>
+                        <td class="table-val" id="hostel-display-room">A512</td>
+                      </tr>
+                      <tr>
+                        <td class="table-key">Bed Type</td>
+                        <td class="table-val" id="hostel-display-bed">3- BED -NACPF</td>
+                      </tr>
+                      <tr>
+                        <td class="table-key">Mess Information</td>
+                        <td class="table-val" id="hostel-display-mess">NON VEG - M/S SAFAL CATERERS</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </main>
+
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
